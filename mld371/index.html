@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stay in this with me</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v2.svg">
+<style>
+  :root { --ink:#141C1F; --mute:#5E6F74; --teal:#15616D; --deep:#0D3D45; --terra:#B84A2E; --gold:#D9A636; --cream:#FBFCF7; --cream2:#EEF0E6; --rule:#D3D7C6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family: "Gill Sans", "Gill Sans MT", "Avenir Next", Avenir, Helvetica, Arial, sans-serif; line-height:1.4; }
+  .band { height:10px; background:linear-gradient(90deg, var(--deep) 0 34%, var(--teal) 34% 67%, var(--gold) 67%); }
+  main { max-width:640px; margin:0 auto; padding:28px 20px 60px; }
+  .kick { font-family: Georgia, serif; font-style:italic; color:var(--terra); font-size:15px; margin:0 0 6px; }
+  h1 { font-size:34px; line-height:1.08; margin:0 0 18px; letter-spacing:-0.01em; }
+  p.setup { font-size:17px; margin:0 0 26px; }
+  p.setup b { color:var(--teal); }
+  fieldset { border:0; padding:0; margin:0 0 22px; }
+  legend { font-weight:700; font-size:19px; margin-bottom:10px; padding:0; }
+  .checks { display:flex; flex-direction:column; gap:10px; }
+  .checks label { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:2px solid var(--rule); border-radius:12px; background:var(--cream2); cursor:pointer; font-size:18px; font-weight:700; }
+  .checks label:has(input:checked) { border-color:var(--teal); background:#fff; }
+  .checks input { margin-top:5px; width:18px; height:18px; accent-color:var(--teal); flex:none; }
+  .checks small { display:block; font-weight:400; font-size:14.5px; color:var(--mute); margin-top:3px; }
+  label.small { display:block; font-weight:700; font-size:16px; margin-bottom:6px; }
+  .hint { font-family: Georgia, serif; font-style:italic; color:var(--mute); font-size:14px; margin:0 0 8px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px) { .grid { grid-template-columns:1fr; } }
+  input[type=text], input[type=email], textarea { width:100%; font:inherit; font-size:16px; padding:12px; border:1.5px solid var(--rule); border-radius:10px; background:#fff; }
+  textarea { min-height:96px; resize:vertical; }
+  button { width:100%; font:inherit; font-size:19px; font-weight:700; padding:16px; border:0; border-radius:12px; background:var(--terra); color:var(--cream); cursor:pointer; margin-top:6px; }
+  button:disabled { opacity:.6; }
+  .done { display:none; padding:26px; border-radius:14px; background:var(--deep); color:var(--cream); font-size:19px; }
+  .done b { color:var(--gold); }
+  footer { margin-top:40px; font-family: Georgia, serif; font-style:italic; color:var(--mute); font-size:13px; }
+  footer a { color:var(--teal); }
+  .hp { display:none; }
+</style>
+</head>
+<body>
+<div class="band"></div>
+<main>
+  <p class="kick">MLD-371 · AI and Civil Society · after the last class</p>
+  <h1>Stay in this with me.</h1>
+  <p class="setup">The course ends tonight. The questions do not. In May 2027 I am convening organizers at the lab to work on how AI is being used to wield power, and how civil society can use the same capabilities to build countervailing power. <b>Tell me how you want to stay in it.</b></p>
+
+  <form id="stay" name="cpl-mld371" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thanks">
+    <input type="hidden" name="form-name" value="cpl-mld371">
+    <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+
+    <fieldset>
+      <legend>Two things I am doing next. Check what you want in on.</legend>
+      <div class="checks">
+        <label><input type="checkbox" name="interest" value="Conversation and May 2027 convening"><span>Keep me in the conversation<small>Occasional notes from the lab on AI, power, and civil society, and an invitation to the organizers&rsquo; convening in May 2027.</small></span></label>
+        <label><input type="checkbox" name="interest" value="Draft AI adoption policies"><span>Draft AI adoption policies with me<small>For organizations that want to use AI responsibly and still use it to build power. Building on what your team wrote in Studios 8 and 10.</small></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <div class="grid">
+        <div>
+          <label class="small" for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label class="small" for="email">Email you will still read next year</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label class="small" for="org">Organization or affiliation</label>
+      <p class="hint">Optional. Where you are now, or where you are headed.</p>
+      <input type="text" id="org" name="organization" autocomplete="organization">
+    </fieldset>
+
+    <fieldset>
+      <label class="small" for="working">What are you working on now?</label>
+      <p class="hint">Projects, campaigns, jobs, research, or anything adjacent to what we did this semester. Be specific: the organization, the place, what stage it is at.</p>
+      <textarea id="working" name="working-on"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <label class="small" for="questions">Questions about AI, or thoughts on technology at HKS</label>
+      <p class="hint">Anything you still want to ask about AI. Or what you think about how HKS teaches technology, including the tech degree.</p>
+      <textarea id="questions" name="questions"></textarea>
+    </fieldset>
+
+    <button type="submit" id="go">Count me in</button>
+  </form>
+
+  <div class="done" id="done"><b>Thanks.</b> You will hear from me in the new year. The lab is at <a href="https://civicpowerlab.us" style="color:var(--gold);">civicpowerlab.us</a>.</div>
+
+  <footer>Liz McKenna · <a href="https://civicpowerlab.us">Civic Power Lab</a> · Harvard Kennedy School</footer>
+</main>
+<script>
+  const f = document.getElementById('stay');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('go'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const body = new URLSearchParams(new FormData(f)).toString();
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      if (!r.ok) throw new Error(r.status);
+      f.style.display = 'none'; document.getElementById('done').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Try again';
+    }
+  });
+</script>
+</body>
+</html>
