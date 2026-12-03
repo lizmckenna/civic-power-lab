@@ -4,98 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Staying in touch post MLD-371</title>
+<title>Staying in touch post MLD-371 &mdash; Civic Power Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/shared.css?v=34">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-v2.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <style>
-  :root { --ink:#141C1F; --mute:#5E6F74; --teal:#15616D; --deep:#0D3D45; --terra:#B84A2E; --gold:#D9A636; --cream:#FBFCF7; --cream2:#EEF0E6; --rule:#D3D7C6; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--cream); color:var(--ink); font-family: "Gill Sans", "Gill Sans MT", "Avenir Next", Avenir, Helvetica, Arial, sans-serif; line-height:1.4; }
-  .band { height:10px; background:linear-gradient(90deg, var(--deep) 0 34%, var(--teal) 34% 67%, var(--gold) 67%); }
-  main { max-width:640px; margin:0 auto; padding:28px 20px 60px; }
-  .kick { font-family: Georgia, serif; font-style:italic; color:var(--terra); font-size:15px; margin:0 0 6px; }
-  h1 { font-size:34px; line-height:1.08; margin:0 0 18px; letter-spacing:-0.01em; }
-  p.setup { font-size:17px; margin:0 0 26px; }
-  p.setup b { color:var(--teal); }
-  fieldset { border:0; padding:0; margin:0 0 22px; }
-  legend { font-weight:700; font-size:19px; margin-bottom:10px; padding:0; }
-  .checks { display:flex; flex-direction:column; gap:10px; }
-  .checks label { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:2px solid var(--rule); border-radius:12px; background:var(--cream2); cursor:pointer; font-size:18px; font-weight:700; }
-  .checks label:has(input:checked) { border-color:var(--teal); background:#fff; }
-  .checks input { margin-top:5px; width:18px; height:18px; accent-color:var(--teal); flex:none; }
-  .checks small { display:block; font-weight:400; font-size:14.5px; color:var(--mute); margin-top:3px; }
-  label.small { display:block; font-weight:700; font-size:16px; margin-bottom:6px; }
-  .hint { font-family: Georgia, serif; font-style:italic; color:var(--mute); font-size:14px; margin:0 0 8px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  @media (max-width:520px) { .grid { grid-template-columns:1fr; } }
-  input[type=text], input[type=email], textarea { width:100%; font:inherit; font-size:16px; padding:12px; border:1.5px solid var(--rule); border-radius:10px; background:#fff; }
-  textarea { min-height:96px; resize:vertical; }
-  button { width:100%; font:inherit; font-size:19px; font-weight:700; padding:16px; border:0; border-radius:12px; background:var(--terra); color:var(--cream); cursor:pointer; margin-top:6px; }
-  button:disabled { opacity:.6; }
-  .done { display:none; padding:26px; border-radius:14px; background:var(--deep); color:var(--cream); font-size:19px; }
-  .done b { color:var(--gold); }
-  footer { margin-top:40px; font-family: Georgia, serif; font-style:italic; color:var(--mute); font-size:13px; }
-  footer a { color:var(--teal); }
-  .hp { display:none; }
+  .stay-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--rule); }
+  .stay-hero h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.0; margin-bottom: 22px; max-width: 18ch; }
+  .stay-hero .lede { font-family: var(--font-display); font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 58ch; margin: 0 0 16px; }
+  .stay-hero .lede:last-child { margin-bottom: 0; }
+
+  .stay-form { max-width: 680px; padding: 40px 0 72px; }
+  .form-section { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .form-section:last-of-type { border-bottom: 0; }
+  .form-section-title { font-family: var(--font-display); font-size: 22px; line-height: 1.15; margin: 0 0 6px; }
+  .form-section-desc { font-size: 14.5px; color: var(--mute); line-height: 1.5; margin: 0 0 18px; }
+
+  .field { margin-bottom: 20px; display: flex; flex-direction: column; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .field .hint { font-size: 13px; color: var(--mute); margin: -2px 0 8px; line-height: 1.5; }
+  .field input[type=text], .field input[type=email], .field textarea {
+    width: 100%; background: var(--paper); border: 1px solid var(--rule); padding: 12px 14px;
+    font-family: var(--font-body); font-size: 16px; color: var(--ink); border-radius: 0; margin-top: auto;
+    transition: border-color .15s, background .15s;
+  }
+  .field textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--cobalt); background: #fff; }
+
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+  @media (max-width: 600px) { .field-grid { grid-template-columns: 1fr; } }
+
+  .checks { display: flex; flex-direction: column; gap: 10px; }
+  .checks label {
+    display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px;
+    border: 1px solid var(--rule); background: var(--paper); font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .checks label:hover { border-color: var(--cobalt); }
+  .checks label:has(input:checked) { border-color: var(--cobalt); background: #fff; }
+  .checks input[type=checkbox] { margin-top: 4px; width: 16px; height: 16px; flex: none; accent-color: var(--cobalt); }
+  .checks label small { display: block; color: var(--mute); font-size: 13.5px; font-weight: 400; line-height: 1.5; margin-top: 3px; }
+
+  .submit-row { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 8px; }
+  .submit-row .note { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+  .btn:disabled { opacity: .6; cursor: default; }
+
+  .done { display: none; background: var(--cobalt-deep); color: var(--cream); padding: 32px; margin-top: 8px; }
+  .done h2 { color: var(--cream); font-size: 28px; margin-bottom: 8px; }
+  .done p { font-family: var(--font-display); font-size: 17px; margin: 0; }
+
+  @media (max-width: 600px) {
+    .stay-hero { padding: 40px 0 32px; }
+    .stay-hero .lede { font-size: 17px; }
+    .stay-form { padding: 28px 0 56px; }
+    .form-section { padding: 22px 0; }
+    .btn { width: 100%; justify-content: center; padding: 14px 22px; }
+  }
 </style>
 </head>
 <body>
-<div class="band"></div>
-<main>
-  <p class="kick">MLD-371 · AI and Civil Society</p>
-  <h1>Staying in touch post MLD-371</h1>
-  <p class="setup">Let me know if you&rsquo;d like to stay in touch on questions/work about how AI is being used to wield power, and how civil society might be able to use the new tech capabilities to build countervailing power. <b>Fill out this form and I&rsquo;ll keep you in the loop</b> on conversations, research projects, convenings, etc.</p>
 
-  <form id="stay" name="cpl-mld371" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thanks">
+<div data-nav></div>
+
+<section class="stay-hero">
+  <div class="container">
+    <div class="eyebrow">MLD-371 · AI and Civil Society</div>
+    <h1>Staying in touch post MLD-371</h1>
+    <p class="lede">Let me know if you&rsquo;d like to stay in touch on questions/work about how AI is being used to wield power, and how civil society might be able to use the new tech capabilities to build countervailing power.</p>
+    <p class="lede">Fill out this form and I&rsquo;ll keep you in the loop on conversations, research projects, convenings, etc.</p>
+  </div>
+</section>
+
+<section class="container">
+  <form class="stay-form" id="stay" name="cpl-mld371" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thanks">
     <input type="hidden" name="form-name" value="cpl-mld371">
-    <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+    <p style="display:none;"><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
 
-    <fieldset>
-      <legend>Select your interest (if any)</legend>
+    <div class="form-section">
+      <div class="form-section-title">Select your interest (if any)</div>
       <div class="checks">
         <label><input type="checkbox" name="interest" value="Conversation and May 2027 convening"><span>Keep me in the conversation<small>Occasional notes from my lab on AI, power, and civil society, and an invitation to an organizers&rsquo; convening/exec ed I&rsquo;m hosting in May 2027.</small></span></label>
         <label><input type="checkbox" name="interest" value="AI adoption policies"><span>AI adoption policies for civil society/public agencies<small>For organizations that want to use AI responsibly/ethically and still use it to build democratic power.</small></span></label>
       </div>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <div class="grid">
-        <div>
-          <label class="small" for="name">Your name</label>
+    <div class="form-section">
+      <div class="form-section-title">You</div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="name">Your name</label>
           <input type="text" id="name" name="name" autocomplete="name" required>
         </div>
-        <div>
-          <label class="small" for="email">Email (consider your permanent one since HKS emails expire)</label>
+        <div class="field">
+          <label for="email">Email</label>
+          <span class="hint">Consider your permanent one, since HKS emails expire.</span>
           <input type="email" id="email" name="email" autocomplete="email" required>
         </div>
       </div>
-    </fieldset>
+      <div class="field" style="margin-top:20px;">
+        <label for="org">Organization or program affiliation</label>
+        <span class="hint">Optional. Where you are now, or where you are headed?</span>
+        <input type="text" id="org" name="organization" autocomplete="organization">
+      </div>
+    </div>
 
-    <fieldset>
-      <label class="small" for="org">Organization or program affiliation</label>
-      <p class="hint">Optional. Where you are now, or where you are headed?</p>
-      <input type="text" id="org" name="organization" autocomplete="organization">
-    </fieldset>
+    <div class="form-section">
+      <div class="form-section-title">Two questions</div>
+      <div class="field">
+        <label for="working">What are you working on now?</label>
+        <span class="hint">Projects, campaigns, jobs, research, or anything adjacent to what we did this semester.</span>
+        <textarea id="working" name="working-on"></textarea>
+      </div>
+      <div class="field" style="margin-top:20px;">
+        <label for="questions">Questions about AI, or thoughts on technology at HKS</label>
+        <span class="hint">Anything on your mind about what we covered in the class, thoughts on how HKS teaches technology (including the proposed new tech degree?)</span>
+        <textarea id="questions" name="questions"></textarea>
+      </div>
+    </div>
 
-    <fieldset>
-      <label class="small" for="working">What are you working on now?</label>
-      <p class="hint">Projects, campaigns, jobs, research, or anything adjacent to what we did this semester.</p>
-      <textarea id="working" name="working-on"></textarea>
-    </fieldset>
-
-    <fieldset>
-      <label class="small" for="questions">Questions about AI, or thoughts on technology at HKS</label>
-      <p class="hint">Anything on your mind about what we covered in the class, thoughts on how HKS teaches technology (including the proposed new tech degree?)</p>
-      <textarea id="questions" name="questions"></textarea>
-    </fieldset>
-
-    <button type="submit" id="go">Stay in touch</button>
+    <div class="submit-row">
+      <button type="submit" class="btn cobalt" id="go">Stay in touch</button>
+      <span class="note">Goes only to Liz McKenna</span>
+    </div>
   </form>
 
-  <div class="done" id="done"><b>Thanks!</b> I look forward to staying in touch.</div>
+  <div class="done" id="done">
+    <h2>Thanks!</h2>
+    <p>I look forward to staying in touch.</p>
+  </div>
+</section>
 
-  <footer>Liz McKenna · <a href="https://civicpowerlab.us">Civic Power Lab</a> · Harvard Kennedy School</footer>
-</main>
+<div data-footer></div>
+
+<script src="/assets/tiles.js?v=20"></script>
+<script src="/assets/chrome.js?v=23"></script>
 <script>
+  document.documentElement.classList.add('scheme-jewel');
   const f = document.getElementById('stay');
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
